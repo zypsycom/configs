@@ -5,7 +5,13 @@ import type { RestrictedSyntaxOption } from "./plugin.js";
 // The house style, for `zypsy/restricted-syntax`. Exported so a project
 // that adds its own selectors can keep these: options replace, they do not merge.
 export const restrictedSyntax: RestrictedSyntaxOption[] = [
-  "FunctionExpression",
+  {
+    // Only what an arrow function can replace: class members, accessors, generators and
+    // functions with their own `this`, `super`, `arguments` or `new.target` stay allowed
+    selector:
+      "FunctionExpression[generator=false]:not(MethodDefinition > FunctionExpression):not(Property[kind=/^(get|set)$/] > FunctionExpression):not(:has(ThisExpression, Super, Identifier[name='arguments'], MetaProperty[meta.name='new']))",
+    message: "Use an arrow function.",
+  },
   "FunctionDeclaration",
   {
     // Type predicates can't be inferred from every guard, so they stay allowed
@@ -296,7 +302,19 @@ export const createConfig = ({
           "typescript/no-explicit-any": "error",
           "typescript/no-extra-non-null-assertion": "error",
           "typescript/no-extraneous-class": "error",
-          "typescript/no-floating-promises": "error",
+          "typescript/no-floating-promises": [
+            "error",
+            {
+              // The Node test runner waits for these by itself
+              allowForKnownSafeCalls: [
+                {
+                  from: "package",
+                  package: "node:test",
+                  name: ["test", "it", "describe", "suite"],
+                },
+              ],
+            },
+          ],
           "typescript/no-for-in-array": "error",
           "typescript/no-implied-eval": "error",
           "typescript/no-invalid-void-type": "error",

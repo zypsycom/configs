@@ -48,7 +48,7 @@ const hasDiagnostic = (
 
 const restrictedSyntax = [
   { line: 1, message: "Using 'FunctionDeclaration' is not allowed." },
-  { line: 4, message: "Using 'FunctionExpression' is not allowed." },
+  { line: 4, message: "Use an arrow function." },
   {
     line: 7,
     message:
@@ -86,6 +86,19 @@ void test("type predicates keep their explicit return type", () => {
   );
 });
 
+const functionLines = new Set(
+  diagnostics
+    .filter(
+      ({ file, message }) =>
+        file === "src/functions.ts" && message === "Use an arrow function.",
+    )
+    .map(({ line }) => line),
+);
+
+void test("function expressions an arrow can replace are rejected", () => {
+  assert.deepEqual(functionLines, new Set([1, 5, 9]));
+});
+
 void test("func-style rejects function declarations", () => {
   assert.ok(hasDiagnostic("eslint(func-style)", 1));
 });
@@ -96,6 +109,19 @@ void test("a variable named `e` is rejected", () => {
 
 void test("type-aware rules run", () => {
   assert.ok(hasDiagnostic("typescript(no-floating-promises)", 17));
+});
+
+void test("only node:test's own promises may float", () => {
+  assert.deepEqual(
+    diagnostics
+      .filter(
+        ({ file, rule }) =>
+          file === "src/runner.ts" &&
+          rule === "typescript(no-floating-promises)",
+      )
+      .map(({ line }) => line),
+    [9],
+  );
 });
 
 void test("refs are not read during render", () => {
