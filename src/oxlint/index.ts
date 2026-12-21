@@ -32,16 +32,20 @@ export const restrictedSyntax: RestrictedSyntaxOption[] = [
 // config per package.
 export const defaultFiles = {
   // The house style and the import rules: cycles, duplicates, default exports.
-  allJsTs: ["**/*.{js,jsx,ts,tsx}"],
+  allJsTs: ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"],
   // TypeScript rules, type-aware ones included.
-  allTs: ["**/*.{ts,tsx}"],
+  allTs: ["**/*.{ts,tsx,mts,cts}"],
   // Node globals: root scripts, config files and `scripts` directories.
-  node: ["*.{js,cjs,mjs}", "**/*.config.{js,cjs,mjs}", "**/scripts/**"],
+  node: [
+    "*.{js,cjs,mjs,cts,mts}",
+    "**/*.config.{js,cjs,mjs,cts,mts}",
+    "**/scripts/**",
+  ],
   // Default exports allowed: config files, stories and Next.js `app` directories.
   defaultExports: [
     "**/*.config.{js,cjs,mjs,ts,cts,mts}",
     "**/*.stories.{ts,tsx}",
-    "**/.storybook/**/*.{ts,tsx}",
+    "**/.storybook/**/*.{ts,tsx,mts,cts}",
     "**/app/**/*.{ts,tsx}",
   ],
 };

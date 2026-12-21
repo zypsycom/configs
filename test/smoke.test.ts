@@ -164,6 +164,26 @@ void test("the house style covers JavaScript too", () => {
   );
 });
 
+for (const extension of ["mts", "cts"]) {
+  void test(`.${extension} files get the house style and the type-aware rules`, () => {
+    const file = `src/module.${extension}`;
+    assert.ok(hasDiagnostic("eslint(func-style)", 1, undefined, file));
+    assert.ok(hasDiagnostic("zypsy(restricted-syntax)", 1, undefined, file));
+    assert.ok(hasDiagnostic("typescript(no-explicit-any)", 1, undefined, file));
+    assert.ok(
+      hasDiagnostic("typescript(no-floating-promises)", 8, undefined, file),
+    );
+  });
+}
+
+for (const extension of ["mjs", "cjs"]) {
+  void test(`.${extension} files get the house style`, () => {
+    const file = `src/script.${extension}`;
+    assert.ok(hasDiagnostic("eslint(func-style)", 1, undefined, file));
+    assert.ok(hasDiagnostic("zypsy(restricted-syntax)", 1, undefined, file));
+  });
+}
+
 void test("config files export default and import with extensions", () => {
   const monorepo = lint("monorepo", "packages");
   const config = "packages/web/next.config.js";
