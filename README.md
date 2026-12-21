@@ -5,6 +5,7 @@ Zypsy's shared configuration for JavaScript and TypeScript projects: linting wit
 | Import                              | What                                                    |
 | ----------------------------------- | ------------------------------------------------------- |
 | `@zypsy/configs/oxlint`             | oxlint config, strict and type-aware                    |
+| `@zypsy/configs/oxlint/next`        | the Next.js rules, to extend next to it                 |
 | `@zypsy/configs/oxlint-plugin`      | the `zypsy` oxlint plugin, loaded by the oxlint config  |
 | `@zypsy/configs/oxfmt`              | oxfmt config: Tailwind class sorting and import sorting |
 | `@zypsy/configs/tsconfig/next.json` | `compilerOptions` for a Next.js app                     |
@@ -83,6 +84,21 @@ The keys:
 - `allTs`: the TypeScript rules, type-aware ones included. Defaults to every `.ts`, `.tsx`, `.mts` and `.cts` file.
 - `defaultExports`: where `export default` is allowed. Defaults to Next.js `app` directories, stories, Storybook and every `*.config.*` file (Next.js, PostCSS, Vitest, Playwright, oxlint and the like).
 - `node`: files that get Node globals and may import with file extensions, which Node's ES modules need. Defaults to `.js`, `.cjs`, `.mjs`, `.cts` and `.mts` files at the root, `*.config.*` files with those extensions and `scripts` directories.
+
+### Next.js
+
+The Next.js rules (`nextjs/*`: no `<img>`, no synchronous scripts, no async client components and the like) are a config of their own. Extend it next to the base one:
+
+```ts
+import zypsy from "@zypsy/configs/oxlint";
+import next from "@zypsy/configs/oxlint/next";
+import { defineConfig } from "oxlint";
+
+export default defineConfig({
+  extends: [zypsy, next],
+  ignorePatterns: [...zypsy.ignorePatterns],
+});
+```
 
 ## oxlint plugin
 

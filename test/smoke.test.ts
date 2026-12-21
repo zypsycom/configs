@@ -10,7 +10,8 @@ const oxlint = fileURLToPath(
 );
 
 interface Diagnostic {
-  code: string;
+  // Missing on an unused disable directive
+  code?: string;
   filename: string;
   message: string;
   labels: Array<{ span: { line: number } }>;
@@ -222,6 +223,20 @@ void test("config files export default and import with extensions", () => {
       "packages/web/src/lib/withExtension.ts",
     ),
   );
+});
+
+void test("the Next.js rules come only with their own config", () => {
+  const rules = new Set(
+    lint("next").map(({ file, rule }) => `${file} ${rule}`),
+  );
+  assert.deepEqual(
+    rules,
+    new Set([
+      "src/image.jsx next(no-img-element)",
+      "src/strict.ts typescript(no-explicit-any)",
+    ]),
+  );
+  assert.ok(!diagnostics.some(({ rule }) => rule?.startsWith("next(")));
 });
 
 void test("createConfig replaces the default-export paths", () => {
