@@ -50,7 +50,7 @@ What the config does:
 - **React and the React Compiler rules**: rules of hooks, exhaustive dependencies, purity, immutability. `settings.react.version` is set to `19.3.0`; set yours if it differs.
 - **Imports**: no cycles, no duplicate imports, no `import { type A }` that leaves a side-effect import behind (write `import type { A }`), no default exports (except in Next.js `app` directories, stories and config files), no file extensions.
 - **House style** in every JavaScript and TypeScript file, `.mjs`, `.cjs`, `.mts` and `.cts` included:
-  - Arrow functions only, no `function` declarations or expressions.
+  - Arrow functions only, no `function` declarations or expressions. What an arrow function cannot replace stays allowed: class methods, getters and setters, generator expressions (`const ids = function* () {}`), and function expressions that use `this`, `super`, `arguments` or `new.target`.
   - No explicit return types on arrow functions: inference is enough.
   - `.at(0)` and `.at(-1)` instead of `array[0]` and `array[array.length - 1]`, which pairs with `noUncheckedIndexedAccess`.
   - No variable or parameter named `e`: write `event` or `error`.

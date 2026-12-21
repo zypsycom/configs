@@ -5,7 +5,13 @@ import type { RestrictedSyntaxOption } from "./plugin.js";
 // The house style, for `zypsy/restricted-syntax`. Exported so a project
 // that adds its own selectors can keep these: options replace, they do not merge.
 export const restrictedSyntax: RestrictedSyntaxOption[] = [
-  "FunctionExpression",
+  {
+    // Only what an arrow function can replace: class members, accessors, generators and
+    // functions with their own `this`, `super`, `arguments` or `new.target` stay allowed
+    selector:
+      "FunctionExpression[generator=false]:not(MethodDefinition > FunctionExpression):not(Property[kind=/^(get|set)$/] > FunctionExpression):not(:has(ThisExpression, Super, Identifier[name='arguments'], MetaProperty[meta.name='new']))",
+    message: "Use an arrow function.",
+  },
   "FunctionDeclaration",
   {
     // Type predicates can't be inferred from every guard, so they stay allowed

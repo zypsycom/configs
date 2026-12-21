@@ -48,7 +48,7 @@ const hasDiagnostic = (
 
 const restrictedSyntax = [
   { line: 1, message: "Using 'FunctionDeclaration' is not allowed." },
-  { line: 4, message: "Using 'FunctionExpression' is not allowed." },
+  { line: 4, message: "Use an arrow function." },
   {
     line: 7,
     message:
@@ -84,6 +84,19 @@ void test("type predicates keep their explicit return type", () => {
         diagnostic.file === "src/violations.ts" && diagnostic.line === 19,
     ),
   );
+});
+
+const functionLines = new Set(
+  diagnostics
+    .filter(
+      ({ file, message }) =>
+        file === "src/functions.ts" && message === "Use an arrow function.",
+    )
+    .map(({ line }) => line),
+);
+
+void test("function expressions an arrow can replace are rejected", () => {
+  assert.deepEqual(functionLines, new Set([1, 5, 9]));
 });
 
 void test("func-style rejects function declarations", () => {
