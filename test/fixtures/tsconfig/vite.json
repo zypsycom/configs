@@ -1,0 +1,4 @@
+{
+  "extends": "../../../dist/tsconfig/vite.json",
+  "files": ["index.ts"]
+}

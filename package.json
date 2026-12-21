@@ -46,7 +46,9 @@
       "types": "./dist/oxfmt/index.d.ts",
       "default": "./dist/oxfmt/index.js"
     },
+    "./tsconfig/base.json": "./dist/tsconfig/base.json",
     "./tsconfig/next.json": "./dist/tsconfig/next.json",
+    "./tsconfig/vite.json": "./dist/tsconfig/vite.json",
     "./package.json": "./package.json"
   },
   "scripts": {
