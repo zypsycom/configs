@@ -193,12 +193,14 @@ All of them are strict, with `noUncheckedIndexedAccess` and `checkJs`, and only 
 
 ```json
 {
-  "lint": "oxlint src",
-  "lint:fix": "oxlint src --fix",
+  "lint": "oxlint",
+  "lint:fix": "oxlint --fix",
   "format": "oxfmt",
   "format:check": "oxfmt --check"
 }
 ```
+
+Run oxlint without a path, so it also covers `scripts`, tests and config files. `oxlint src` skips them.
 
 ## Contributing
 
