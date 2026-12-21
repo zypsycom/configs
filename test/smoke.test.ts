@@ -8,6 +8,9 @@ const fixture = (name: string) =>
 const oxlint = fileURLToPath(
   new URL("../node_modules/.bin/oxlint", import.meta.url),
 );
+const oxfmt = fileURLToPath(
+  new URL("../node_modules/.bin/oxfmt", import.meta.url),
+);
 
 interface Diagnostic {
   // Missing on an unused disable directive
@@ -237,6 +240,35 @@ void test("the Next.js rules come only with their own config", () => {
     ]),
   );
   assert.ok(!diagnostics.some(({ rule }) => rule?.startsWith("next(")));
+});
+
+void test("oxfmt sorts Tailwind classes in className, cn and cva", () => {
+  const { stdout, stderr } = spawnSync(
+    oxfmt,
+    ["--stdin-filepath", "classes.tsx"],
+    {
+      cwd: fileURLToPath(new URL("..", import.meta.url)),
+      encoding: "utf8",
+      input: [
+        `export const a = cn("p-4 flex");`,
+        `export const b = cva("p-4 flex");`,
+        `export const c = other("p-4 flex");`,
+        `export const d = <div className="p-4 flex" />;`,
+        "",
+      ].join("\n"),
+    },
+  );
+  assert.equal(
+    stdout,
+    [
+      `export const a = cn("flex p-4");`,
+      `export const b = cva("flex p-4");`,
+      `export const c = other("p-4 flex");`,
+      `export const d = <div className="flex p-4" />;`,
+      "",
+    ].join("\n"),
+    stderr,
+  );
 });
 
 void test("createConfig replaces the default-export paths", () => {

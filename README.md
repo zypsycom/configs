@@ -140,11 +140,25 @@ import { defineConfig } from "oxfmt";
 
 export default defineConfig({
   ...zypsy,
-  ignorePatterns: [...(zypsy.ignorePatterns ?? []), "supabase/templates"],
+  ignorePatterns: [...zypsy.ignorePatterns, "supabase/templates"],
 });
 ```
 
-It formats at 80 columns, sorts Tailwind classes and sorts imports: builtin, external, internal (`@/`), then relative, with no blank lines between groups.
+Point `stylesheet` at the project's Tailwind CSS file. Without it oxfmt does not know the classes your theme adds and puts them first. Spread the shared `sortTailwindcss` to keep its `functions`:
+
+```ts
+export default defineConfig({
+  ...zypsy,
+  sortTailwindcss: {
+    ...zypsy.sortTailwindcss,
+    stylesheet: "./src/styles/globals.css",
+  },
+});
+```
+
+A project without Tailwind can turn the sorting off with `sortTailwindcss: undefined`.
+
+It formats at 80 columns, sorts Tailwind classes, in `className` and in `cn()` and `cva()` calls, and sorts imports: builtin, external, internal (`@/`), then relative, with no blank lines between groups.
 
 ## tsconfig
 

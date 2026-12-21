@@ -1,9 +1,12 @@
 import type { OxfmtConfig } from "oxfmt";
 
-const config: OxfmtConfig = {
+const config = {
   printWidth: 80,
   sortPackageJson: false,
-  sortTailwindcss: {},
+  sortTailwindcss: {
+    // Class names passed to these are sorted like the ones in `className`
+    functions: ["cn", "cva"],
+  },
   sortImports: {
     groups: ["builtin", "external", "internal", ["parent", "sibling", "index"]],
     internalPattern: ["@/"],
@@ -11,6 +14,6 @@ const config: OxfmtConfig = {
     ignoreCase: true,
   },
   ignorePatterns: [".claude/worktrees"],
-};
+} satisfies OxfmtConfig;
 
 export default config;
