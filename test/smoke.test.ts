@@ -111,6 +111,19 @@ void test("type-aware rules run", () => {
   assert.ok(hasDiagnostic("typescript(no-floating-promises)", 17));
 });
 
+void test("only node:test's own promises may float", () => {
+  assert.deepEqual(
+    diagnostics
+      .filter(
+        ({ file, rule }) =>
+          file === "src/runner.ts" &&
+          rule === "typescript(no-floating-promises)",
+      )
+      .map(({ line }) => line),
+    [9],
+  );
+});
+
 void test("refs are not read during render", () => {
   assert.ok(hasDiagnostic("react(refs)", 5, undefined, "src/compiler.tsx"));
 });

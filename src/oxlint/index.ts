@@ -302,7 +302,19 @@ export const createConfig = ({
           "typescript/no-explicit-any": "error",
           "typescript/no-extra-non-null-assertion": "error",
           "typescript/no-extraneous-class": "error",
-          "typescript/no-floating-promises": "error",
+          "typescript/no-floating-promises": [
+            "error",
+            {
+              // The Node test runner waits for these by itself
+              allowForKnownSafeCalls: [
+                {
+                  from: "package",
+                  package: "node:test",
+                  name: ["test", "it", "describe", "suite"],
+                },
+              ],
+            },
+          ],
           "typescript/no-for-in-array": "error",
           "typescript/no-implied-eval": "error",
           "typescript/no-invalid-void-type": "error",
