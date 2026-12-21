@@ -82,6 +82,7 @@ export const createConfig = ({
       "out",
       "coverage",
       ".next",
+      "next-env.d.ts",
       "storybook-static",
       ".claude/worktrees/**",
     ],

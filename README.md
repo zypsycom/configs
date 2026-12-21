@@ -49,7 +49,7 @@ export default defineConfig({
 });
 ```
 
-oxlint does not inherit `ignorePatterns` through `extends`, so spread the shared ones as above, even when you have none of your own to add. They cover `dist`, `out`, `coverage`, `.next`, `storybook-static` and `.claude/worktrees`. Without them oxlint still skips what `.gitignore` lists, and lints the rest. If you build the config with `createConfig`, keep its result in a variable and spread `ignorePatterns` from it.
+oxlint does not inherit `ignorePatterns` through `extends`, so spread the shared ones as above, even when you have none of your own to add. They cover `dist`, `out`, `coverage`, `.next`, `next-env.d.ts`, `storybook-static` and `.claude/worktrees`. Without them oxlint still skips what `.gitignore` lists, and lints the rest. If you build the config with `createConfig`, keep its result in a variable and spread `ignorePatterns` from it.
 
 What the config does:
 
