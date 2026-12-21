@@ -51,6 +51,20 @@ export default defineConfig({
 
 oxlint does not inherit `ignorePatterns` through `extends`, so spread the shared ones as above, even when you have none of your own to add. They cover `dist`, `out`, `coverage`, `.next`, `next-env.d.ts`, `storybook-static` and `.claude/worktrees`. Without them oxlint still skips what `.gitignore` lists, and lints the rest. If you build the config with `createConfig`, keep its result in a variable and spread `ignorePatterns` from it.
 
+Leave `plugins` out of your config. oxlint enables its default plugins, TypeScript among them, only when you don't list any. With a list that lacks `typescript`, your own `typescript/*` overrides do nothing and oxlint does not warn about it, not even about an `"off"`. When you need another plugin, name it in the override that uses it:
+
+```ts
+overrides: [
+  {
+    files: ["**/*.test.ts"],
+    plugins: ["jest"],
+    rules: { "jest/no-focused-tests": "error" },
+  },
+],
+```
+
+If you do list `plugins` at the top level, add `"typescript"` to it.
+
 What the config does:
 
 - **Type-aware.** The typescript-eslint `strict-type-checked` and `stylistic-type-checked` rules run through `oxlint-tsgolint`: floating promises, unsafe `any`, unnecessary assertions, deprecated APIs. `test`, `it`, `describe` and `suite` from `node:test` need no `await` or `void`: the runner waits for them.
