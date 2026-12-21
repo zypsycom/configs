@@ -1,6 +1,6 @@
 {
   "name": "@zypsy/configs",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Zypsy's shared oxlint, oxfmt and TypeScript configuration",
   "keywords": [
     "oxlint",
