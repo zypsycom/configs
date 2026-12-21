@@ -49,7 +49,7 @@ What the config does:
 - **Type-aware.** The typescript-eslint `strict-type-checked` and `stylistic-type-checked` rules run through `oxlint-tsgolint`: floating promises, unsafe `any`, unnecessary assertions, deprecated APIs.
 - **React and the React Compiler rules**: rules of hooks, exhaustive dependencies, purity, immutability. `settings.react.version` is set to `19.3.0`; set yours if it differs.
 - **Imports**: no cycles, no duplicate imports, no `import { type A }` that leaves a side-effect import behind (write `import type { A }`), no default exports (except in Next.js `app` directories, stories and config files), no file extensions.
-- **House style** in every `.js`, `.jsx`, `.ts` and `.tsx` file:
+- **House style** in every JavaScript and TypeScript file, `.mjs`, `.cjs`, `.mts` and `.cts` included:
   - Arrow functions only, no `function` declarations or expressions.
   - No explicit return types on arrow functions: inference is enough.
   - `.at(0)` and `.at(-1)` instead of `array[0]` and `array[array.length - 1]`, which pairs with `noUncheckedIndexedAccess`.
@@ -79,10 +79,10 @@ export default defineConfig({
 
 The keys:
 
-- `allJsTs`: the house style and the import rules (cycles, duplicates, default exports). Defaults to every `.js`, `.jsx`, `.ts` and `.tsx` file.
-- `allTs`: the TypeScript rules, type-aware ones included. Defaults to every `.ts` and `.tsx` file.
+- `allJsTs`: the house style and the import rules (cycles, duplicates, default exports). Defaults to every `.js`, `.jsx`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.mts` and `.cts` file.
+- `allTs`: the TypeScript rules, type-aware ones included. Defaults to every `.ts`, `.tsx`, `.mts` and `.cts` file.
 - `defaultExports`: where `export default` is allowed. Defaults to Next.js `app` directories, stories, Storybook and every `*.config.*` file (Next.js, PostCSS, Vitest, Playwright, oxlint and the like).
-- `node`: files that get Node globals and may import with file extensions, which Node's ES modules need. Defaults to JavaScript files at the root, `*.config.{js,cjs,mjs}` files and `scripts` directories.
+- `node`: files that get Node globals and may import with file extensions, which Node's ES modules need. Defaults to `.js`, `.cjs`, `.mjs`, `.cts` and `.mts` files at the root, `*.config.*` files with those extensions and `scripts` directories.
 
 ## oxlint plugin
 
