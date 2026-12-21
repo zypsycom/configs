@@ -3,7 +3,7 @@ import zypsy from "./dist/oxlint/index.js";
 
 export default defineConfig({
   extends: [zypsy],
-  ignorePatterns: ["test/fixtures/**"],
+  ignorePatterns: [...zypsy.ignorePatterns, "test/fixtures/**"],
   overrides: [
     {
       // Node resolves ESM imports by their full file name.

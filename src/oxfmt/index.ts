@@ -13,7 +13,7 @@ const config = {
     newlinesBetween: false,
     ignoreCase: true,
   },
-  ignorePatterns: [".claude/worktrees"],
+  ignorePatterns: [".claude/worktrees", "next-env.d.ts"],
 } satisfies OxfmtConfig;
 
 export default config;

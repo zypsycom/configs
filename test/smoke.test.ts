@@ -314,6 +314,16 @@ void test("a warning alone fails the run", () => {
   assert.notEqual(status, 0);
 });
 
+void test("next-env.d.ts, which Next.js writes, is ignored", () => {
+  assert.ok(!lint("next").some(({ file }) => file.endsWith("next-env.d.ts")));
+  const { stdout } = spawnSync(oxfmt, ["--stdin-filepath", "next-env.d.ts"], {
+    cwd: fileURLToPath(new URL("..", import.meta.url)),
+    encoding: "utf8",
+    input: "export type  Generated = 1",
+  });
+  assert.equal(stdout, "export type  Generated = 1");
+});
+
 void test("createConfig replaces the default-export paths", () => {
   const custom = lint("custom");
   const noDefaultExport = "import(no-default-export)";

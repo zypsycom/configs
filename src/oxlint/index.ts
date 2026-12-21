@@ -79,10 +79,10 @@ export const createConfig = ({
     },
     ignorePatterns: [
       "dist",
-      "docs",
       "out",
       "coverage",
       ".next",
+      "next-env.d.ts",
       "storybook-static",
       ".claude/worktrees/**",
     ],
