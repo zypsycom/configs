@@ -56,7 +56,6 @@ What the config does:
 - **House style** in every JavaScript and TypeScript file, `.mjs`, `.cjs`, `.mts` and `.cts` included:
   - Arrow functions only, no `function` declarations or expressions. What an arrow function cannot replace stays allowed: class methods, getters and setters, generator expressions (`const ids = function* () {}`), and function expressions that use `this`, `super`, `arguments` or `new.target`.
   - No explicit return types on arrow functions: inference is enough.
-  - `.at(0)` and `.at(-1)` instead of `array[0]` and `array[array.length - 1]`, which pairs with `noUncheckedIndexedAccess`.
   - No variable or parameter named `e`: write `event` or `error`.
 - **Monorepos**: the globs for Next.js `app` directories, config files, stories and `scripts` match at any depth, so one `oxlint.config.ts` at the root covers all packages, and so does one per package.
 - Rules still in oxlint's nursery stay off until they are stable: `no-unnecessary-condition`, `prefer-optional-chain`, `import/export`, `no-undef`, `react/require-render-return`.
@@ -180,6 +179,8 @@ All of them are strict, with `noUncheckedIndexedAccess` and `checkJs`, and only 
 - `next.json`: adds the DOM, JSX and the Next.js plugin.
 - `node.json`: resolves modules like Node (`NodeNext`), so `type` in `package.json` decides between ES modules and CommonJS. `verbatimModuleSyntax` is off, because it rejects `import` and `export` in CommonJS; turn it on in an ES module project. To build with `tsc`, set `"noEmit": false` and an `outDir`. Set `types` to `["node"]` if you have `@types/node`.
 - `vite.json`: adds the DOM and imports with the `.ts` extension. Set `types` yourself, for example `["node", "vite/client"]`, and `"jsx": "react-jsx"` if you use React.
+
+`noUncheckedIndexedAccess` adds `undefined` to the type of every indexed read, `array[0]` and `record[key]` alike, so an element that may be missing has to be checked. Turn it on in a project that does not extend one of these files too: no lint rule here covers for it.
 
 `paths`, `include` and `exclude` stay in your `tsconfig.json`, because TypeScript resolves them relative to the file that declares them.
 
