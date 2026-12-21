@@ -4,6 +4,7 @@ export default defineConfig({
   pack: {
     entry: [
       "src/oxlint/index.ts",
+      "src/oxlint/next.ts",
       "src/oxlint/plugin.ts",
       "src/oxfmt/index.ts",
     ],
