@@ -59,12 +59,6 @@ const restrictedSyntax = [
     message:
       "Arrow functions should not have explicit return types, let TypeScript infer them.",
   },
-  { line: 9, message: "Use .at(0) instead of [0] for array access" },
-  {
-    line: 10,
-    message:
-      "Use .at(-1) instead of [array.length - 1] for accessing the last element",
-  },
 ];
 
 for (const { line, message } of restrictedSyntax) {
@@ -73,11 +67,13 @@ for (const { line, message } of restrictedSyntax) {
   });
 }
 
-void test("FileList access stays allowed", () => {
+void test("indexed access is left to noUncheckedIndexedAccess", () => {
   assert.ok(
     !diagnostics.some(
-      (diagnostic) =>
-        diagnostic.file === "src/violations.ts" && diagnostic.line === 11,
+      ({ file, line }) =>
+        file === "src/violations.ts" &&
+        line !== undefined &&
+        [9, 10, 11].includes(line),
     ),
   );
 });

@@ -20,17 +20,6 @@ export const restrictedSyntax: RestrictedSyntaxOption[] = [
     message:
       "Arrow functions should not have explicit return types, let TypeScript infer them.",
   },
-  {
-    selector:
-      "MemberExpression[computed=true]:not(MemberExpression:has(MemberExpression > Identifier[name='files'])) > Literal[value=0]",
-    message: "Use .at(0) instead of [0] for array access",
-  },
-  {
-    selector:
-      "MemberExpression[computed=true] > BinaryExpression[operator='-'] > MemberExpression[property.name='length']",
-    message:
-      "Use .at(-1) instead of [array.length - 1] for accessing the last element",
-  },
 ];
 
 // Where the path-based overrides apply. The globs match at any depth (except root scripts
