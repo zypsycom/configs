@@ -11,6 +11,7 @@ const oxlint = fileURLToPath(
 const oxfmt = fileURLToPath(
   new URL("../node_modules/.bin/oxfmt", import.meta.url),
 );
+const tsc = fileURLToPath(new URL("../node_modules/.bin/tsc", import.meta.url));
 
 interface Diagnostic {
   // Missing on an unused disable directive
@@ -269,6 +270,29 @@ void test("oxfmt sorts Tailwind classes in className, cn and cva", () => {
     ].join("\n"),
     stderr,
   );
+});
+
+const compilerOptions = (name: string) => {
+  const result = spawnSync(tsc, ["--showConfig", "-p", `${name}.json`], {
+    cwd: fixture("tsconfig"),
+    encoding: "utf8",
+  });
+  const config = JSON.parse(result.stdout) as {
+    compilerOptions: Record<string, unknown>;
+  };
+  return config.compilerOptions;
+};
+
+void test("every tsconfig takes the shared options from base.json", () => {
+  for (const name of ["base", "next", "node", "vite"]) {
+    const options = compilerOptions(name);
+    assert.equal(options.strict, true, name);
+    assert.equal(options.noUncheckedIndexedAccess, true, name);
+    assert.equal(options.verbatimModuleSyntax, name !== "node", name);
+  }
+  assert.equal(compilerOptions("next").jsx, "react-jsx");
+  assert.equal(compilerOptions("vite").jsx, undefined);
+  assert.equal(compilerOptions("node").module, "nodenext");
 });
 
 void test("createConfig replaces the default-export paths", () => {
