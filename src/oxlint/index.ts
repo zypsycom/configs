@@ -79,7 +79,6 @@ export const createConfig = ({
     },
     ignorePatterns: [
       "dist",
-      "docs",
       "out",
       "coverage",
       ".next",
