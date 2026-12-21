@@ -87,7 +87,7 @@ The keys:
 
 ### Next.js
 
-The Next.js rules (`nextjs/*`: no `<img>`, no synchronous scripts, no `<head>` in pages and the like) are a config of their own. Extend it next to the base one:
+The Next.js rules (`nextjs/*`: no `<img>`, no synchronous scripts, no async client components and the like) are a config of their own. Extend it next to the base one:
 
 ```ts
 import zypsy from "@zypsy/configs/oxlint";
