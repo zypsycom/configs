@@ -34,6 +34,7 @@ import { defineConfig } from "oxlint";
 
 export default defineConfig({
   extends: [zypsy],
+  ignorePatterns: [...zypsy.ignorePatterns],
 });
 ```
 
@@ -42,11 +43,13 @@ Add what is specific to your project after `extends`, for example:
 ```ts
 export default defineConfig({
   extends: [zypsy],
-  ignorePatterns: ["src/generated/**"],
+  ignorePatterns: [...zypsy.ignorePatterns, "src/generated/**"],
   settings: { react: { version: "19.3.0" } },
   overrides: [{ files: ["src/env.js"], env: { node: true } }],
 });
 ```
+
+oxlint does not inherit `ignorePatterns` through `extends`, so spread the shared ones as above, even when you have none of your own to add. They cover `dist`, `out`, `coverage`, `.next`, `storybook-static` and `.claude/worktrees`. Without them oxlint still skips what `.gitignore` lists, and lints the rest. If you build the config with `createConfig`, keep its result in a variable and spread `ignorePatterns` from it.
 
 What the config does:
 
