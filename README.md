@@ -57,6 +57,7 @@ What the config does:
   - Arrow functions only, no `function` declarations or expressions. What an arrow function cannot replace stays allowed: class methods, getters and setters, generator expressions (`const ids = function* () {}`), and function expressions that use `this`, `super`, `arguments` or `new.target`.
   - No explicit return types on arrow functions: inference is enough.
   - No variable or parameter named `e`: write `event` or `error`.
+- **Unused suppressions** are reported as warnings: an `oxlint-disable` comment that no longer hides anything can go.
 - **Monorepos**: the globs for Next.js `app` directories, config files, stories and `scripts` match at any depth, so one `oxlint.config.ts` at the root covers all packages, and so does one per package.
 - Rules still in oxlint's nursery stay off until they are stable: `no-unnecessary-condition`, `prefer-optional-chain`, `import/export`, `no-undef`, `react/require-render-return`.
 

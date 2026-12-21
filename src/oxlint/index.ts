@@ -65,6 +65,7 @@ export const createConfig = ({
     },
     options: {
       typeAware: true,
+      reportUnusedDisableDirectives: "warn",
     },
     env: {
       builtin: true,

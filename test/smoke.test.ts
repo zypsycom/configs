@@ -125,6 +125,20 @@ void test("only node:test's own promises may float", () => {
   );
 });
 
+void test("only unused suppressions are reported", () => {
+  assert.deepEqual(
+    diagnostics
+      .filter(({ file }) => file === "src/suppressions.ts")
+      .map(({ line, message }) => ({ line, message })),
+    [
+      {
+        line: 1,
+        message: "Unused oxlint-disable directive (no problems were reported).",
+      },
+    ],
+  );
+});
+
 void test("refs are not read during render", () => {
   assert.ok(hasDiagnostic("react(refs)", 5, undefined, "src/compiler.tsx"));
 });
