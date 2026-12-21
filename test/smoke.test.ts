@@ -305,6 +305,15 @@ void test("every tsconfig takes the shared options from base.json", () => {
   assert.equal(compilerOptions("node").module, "nodenext");
 });
 
+void test("a warning alone fails the run", () => {
+  const { status, stdout } = spawnSync(oxlint, ["src"], {
+    cwd: fixture("warnings"),
+    encoding: "utf8",
+  });
+  assert.match(stdout, /warning/);
+  assert.notEqual(status, 0);
+});
+
 void test("createConfig replaces the default-export paths", () => {
   const custom = lint("custom");
   const noDefaultExport = "import(no-default-export)";
