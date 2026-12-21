@@ -1,0 +1,4 @@
+{
+  "extends": "../../../dist/tsconfig/node.json",
+  "files": ["index.ts"]
+}

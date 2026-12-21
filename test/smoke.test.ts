@@ -284,14 +284,15 @@ const compilerOptions = (name: string) => {
 };
 
 void test("every tsconfig takes the shared options from base.json", () => {
-  for (const name of ["base", "next", "vite"]) {
+  for (const name of ["base", "next", "node", "vite"]) {
     const options = compilerOptions(name);
     assert.equal(options.strict, true, name);
     assert.equal(options.noUncheckedIndexedAccess, true, name);
-    assert.equal(options.verbatimModuleSyntax, true, name);
+    assert.equal(options.verbatimModuleSyntax, name !== "node", name);
   }
   assert.equal(compilerOptions("next").jsx, "react-jsx");
   assert.equal(compilerOptions("vite").jsx, undefined);
+  assert.equal(compilerOptions("node").module, "nodenext");
 });
 
 void test("createConfig replaces the default-export paths", () => {

@@ -9,6 +9,7 @@ Zypsy's shared configuration for JavaScript and TypeScript projects: linting wit
 | `@zypsy/configs/oxlint-plugin`      | the `zypsy` oxlint plugin, loaded by the oxlint config  |
 | `@zypsy/configs/oxfmt`              | oxfmt config: Tailwind class sorting and import sorting |
 | `@zypsy/configs/tsconfig/base.json` | `compilerOptions` the others share, without the DOM     |
+| `@zypsy/configs/tsconfig/node.json` | `compilerOptions` for code that Node runs               |
 | `@zypsy/configs/tsconfig/vite.json` | `compilerOptions` for a Vite project                    |
 | `@zypsy/configs/tsconfig/next.json` | `compilerOptions` for a Next.js app                     |
 
@@ -173,10 +174,11 @@ It formats at 80 columns, sorts Tailwind classes, in `className` and in `cn()` a
 }
 ```
 
-All of them are strict, with `noUncheckedIndexedAccess`, `verbatimModuleSyntax` and `checkJs`, for code that a bundler builds and `tsc` only checks:
+All of them are strict, with `noUncheckedIndexedAccess` and `checkJs`, and only check types (`noEmit`). All but `node.json` are for code that a bundler builds, with `verbatimModuleSyntax`:
 
 - `base.json`: the shared options, with no DOM types and no JSX.
 - `next.json`: adds the DOM, JSX and the Next.js plugin.
+- `node.json`: resolves modules like Node (`NodeNext`), so `type` in `package.json` decides between ES modules and CommonJS. `verbatimModuleSyntax` is off, because it rejects `import` and `export` in CommonJS; turn it on in an ES module project. To build with `tsc`, set `"noEmit": false` and an `outDir`. Set `types` to `["node"]` if you have `@types/node`.
 - `vite.json`: adds the DOM and imports with the `.ts` extension. Set `types` yourself, for example `["node", "vite/client"]`, and `"jsx": "react-jsx"` if you use React.
 
 `paths`, `include` and `exclude` stay in your `tsconfig.json`, because TypeScript resolves them relative to the file that declares them.

@@ -48,6 +48,7 @@
     },
     "./tsconfig/base.json": "./dist/tsconfig/base.json",
     "./tsconfig/next.json": "./dist/tsconfig/next.json",
+    "./tsconfig/node.json": "./dist/tsconfig/node.json",
     "./tsconfig/vite.json": "./dist/tsconfig/vite.json",
     "./package.json": "./package.json"
   },
